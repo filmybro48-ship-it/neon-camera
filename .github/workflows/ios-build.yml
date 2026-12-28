@@ -1,69 +1,37 @@
-name: OPcamera V4 iOS Build & IPA
-
+name: OPcamera V4 iOS Build and IPA
 on:
   push:
-    branches: ["main", "master", "release/**", "feature/**"]
-  pull_request:
-    branches: ["main", "master", "release/**"]
+    branches: [main, master]
   workflow_dispatch:
-
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: opcamera-v4-${{ github.ref }}
   cancel-in-progress: true
-
 jobs:
-  build-and-test:
-    name: Generate, Test & Unsigned IPA Build (iOS)
-    runs-on:macos-26-intel
-    strategy:
-      fail-fast: false
-      matrix:
-        runner: [macos-26-intel]
-    timeout-minutes: 45
-
+  build-ipa:
+    name: Build and IPA (macos-26-intel)
+    runs-on: macos-26-intel
+    timeout-minutes: 40
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
-
-      - name: Inspect Xcode & Runtimes
+      - name: Check Xcode
         run: |
-          ls -d /Applications/Xcode*.app || true
+          uname -m
           xcodebuild -version
           xcrun simctl list runtimes
-
       - name: Install XcodeGen
         run: |
-          if ! command -v xcodegen >/dev/null 2>&1; then
-            brew install xcodegen
-          fi
+          command -v xcodegen >/dev/null || brew install xcodegen
           xcodegen --version
-
-      - name: Generate Xcode project
+      - name: Generate Project
         run: xcodegen generate --spec project.yml
-
-      - name: Resolve available iPhone Simulator
+      - name: Find Simulator
         id: sim
         run: |
-          SIM_UDID=$(xcrun simctl list devices available -j | python3 -c "
-          import json, sys
-          data = json.load(sys.stdin)['devices']
-          candidates = []
-          for runtime, devs in data.items():
-              if 'iOS' not in runtime:
-                  continue
-              for d in devs:
-                  if d.get('isAvailable') and 'iPhone' in d.get('name', ''):
-                      prio = 0 if '17 Pro Max' in d['name'] else (1 if 'Pro Max' in d['name'] else 2)
-                      candidates.append((prio, runtime, d['udid'], d['name']))
-          candidates.sort(key=lambda x: (x[0], x[1]))
-          if not candidates:
-              sys.exit(1)
-          print(candidates[0][2])
-          ")
-          echo "udid=$SIM_UDID" >> "$GITHUB_OUTPUT"
-          echo "Using Simulator UDID: $SIM_UDID"
-
-      - name: Run XCTest Suite on iOS Simulator
+          UDID=$(python3 .github/scripts/find_sim.py)
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+          echo "Simulator UDID: $UDID"
+      - name: Run XCTests
         run: |
           xcodebuild test \
             -project OPcamera.xcodeproj \
@@ -71,8 +39,7 @@ jobs:
             -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.udid }}" \
             -resultBundlePath OPcameraTests.xcresult \
             CODE_SIGNING_ALLOWED=NO
-
-      - name: Build Release Device Target (generic/platform=iOS)
+      - name: Build Release iOS
         run: |
           xcodebuild build \
             -project OPcamera.xcodeproj \
@@ -84,7 +51,6 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY=""
-
       - name: Package Unsigned IPA
         run: |
           rm -rf Payload OPcamera-v4-unsigned.ipa
@@ -92,18 +58,16 @@ jobs:
           cp -R build/Build/Products/Release-iphoneos/OPcamera.app Payload/OPcamera.app
           zip -r -9 OPcamera-v4-unsigned.ipa Payload
           ls -lh OPcamera-v4-unsigned.ipa
-
-      - name: Upload Unsigned IPA Artifact
-        uses: actions/upload-artifact@v4
+      - name: Upload Unsigned IPA
+        uses: actions/upload-artifact@v7
         with:
-          name: OPcamera-v4-IPA-${{ matrix.runner }}
           path: OPcamera-v4-unsigned.ipa
+          archive: false
           if-no-files-found: error
-
-      - name: Upload Test Result Bundle
+      - name: Upload Test Results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
-          name: OPcamera-v4-TestResults-${{ matrix.runner }}
+          name: OPcamera-v4-TestResults
           path: OPcameraTests.xcresult
           if-no-files-found: ignore
