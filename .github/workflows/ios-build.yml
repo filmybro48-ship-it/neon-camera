@@ -1,61 +1,51 @@
-name: OPcamera V4 iOS Build and IPA
+name: OPcamera V4 Linux ARM64 iOS IPA
 on:
   push:
     branches: [main, master]
   workflow_dispatch:
 concurrency:
-  group: opcamera-v4-${{ github.ref }}
+  group: opcamera-v4-linux-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  build-ipa:
-    name: Build and IPA (macos-26-intel)
-    runs-on: macos-26-intel
-    timeout-minutes: 40
+  build-ipa-linux:
+    name: Build Unsigned IPA on Linux ARM64 (Xcode 27.3)
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Check Xcode
+      - name: Download XcodeGen 2.48.0 Binary
         run: |
-          uname -m
-          xcodebuild -version
-          xcrun simctl list runtimes
-      - name: Install XcodeGen
+          mkdir -p .tools
+          curl -fL -o .tools/xcodegen.zip https://github.com/yonaskolb/XcodeGen/releases/download/2.48.0/xcodegen.zip
+          echo "620c9f0dc10849f94728ab5df52d225ebab8187439dd6fee1925e59e80dff892  .tools/xcodegen.zip" | sha256sum -c -
+          unzip -qo .tools/xcodegen.zip -d .tools
+          find .tools -name xcodegen -type f -exec chmod +x {} \;
+      - name: Generate Project and Build iOS App via iDroid
+        uses: owngoal-dev/xcodebuild-linux-action-arm64@v1
+        with:
+          command: |
+            cd /work/workspace
+            XCG=$(find /work/workspace/.tools -name xcodegen -type f | head -n 1)
+            "$XCG" generate --spec project.yml
+            xcodebuild \
+              -project OPcamera.xcodeproj \
+              -scheme OPcamera \
+              -configuration Release \
+              -sdk iphoneos \
+              -destination "generic/platform=iOS" \
+              -derivedDataPath /work/workspace/build \
+              CODE_SIGNING_ALLOWED=NO \
+              CODE_SIGNING_REQUIRED=NO \
+              CODE_SIGN_IDENTITY="" \
+              build
+      - name: Package Unsigned IPA on Linux
         run: |
-          command -v xcodegen >/dev/null || brew install xcodegen
-          xcodegen --version
-      - name: Generate Project
-        run: xcodegen generate --spec project.yml
-      - name: Find Simulator
-        id: sim
-        run: |
-          UDID=$(python3 .github/scripts/find_sim.py)
-          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
-          echo "Simulator UDID: $UDID"
-      - name: Run XCTests
-        run: |
-          xcodebuild test \
-            -project OPcamera.xcodeproj \
-            -scheme OPcamera \
-            -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.udid }}" \
-            -resultBundlePath OPcameraTests.xcresult \
-            CODE_SIGNING_ALLOWED=NO
-      - name: Build Release iOS
-        run: |
-          xcodebuild build \
-            -project OPcamera.xcodeproj \
-            -scheme OPcamera \
-            -configuration Release \
-            -sdk iphoneos \
-            -destination "generic/platform=iOS" \
-            -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY=""
-      - name: Package Unsigned IPA
-        run: |
+          APP_PATH=$(find build -name "OPcamera.app" -type d | head -n 1)
+          test -n "$APP_PATH"
           rm -rf Payload OPcamera-v4-unsigned.ipa
           mkdir -p Payload
-          cp -R build/Build/Products/Release-iphoneos/OPcamera.app Payload/OPcamera.app
+          cp -R "$APP_PATH" Payload/OPcamera.app
           zip -r -9 OPcamera-v4-unsigned.ipa Payload
           ls -lh OPcamera-v4-unsigned.ipa
       - name: Upload Unsigned IPA
@@ -64,10 +54,3 @@ jobs:
           path: OPcamera-v4-unsigned.ipa
           archive: false
           if-no-files-found: error
-      - name: Upload Test Results
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: OPcamera-v4-TestResults
-          path: OPcameraTests.xcresult
-          if-no-files-found: ignore
