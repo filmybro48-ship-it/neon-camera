@@ -14,11 +14,11 @@ concurrency:
 jobs:
   build-and-test:
     name: Generate, Test & Unsigned IPA Build (iOS)
-    runs-on: ${{ matrix.runner }}
+    runs-on:macos-26-intel
     strategy:
       fail-fast: false
       matrix:
-        runner: [macos-26, xcode-27, macos-26-intel]
+        runner: [macos-26-intel]
     timeout-minutes: 45
 
     steps:
