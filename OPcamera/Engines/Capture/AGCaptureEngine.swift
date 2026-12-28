@@ -202,22 +202,8 @@ public final class AGCaptureEngine: @unchecked Sendable {
         capabilities: AGCameraHardwareCapabilities,
         onProgress: @escaping @Sendable (AGCaptureProgress) -> Void
     ) async throws -> AGCaptureManifestV4 {
-        lock.lock()
-        guard activeCaptureID == nil else {
-            lock.unlock()
-            throw AGCaptureError.busy
-        }
-        activeCaptureID = request.captureID
-        isCancellationRequested = false
-        lock.unlock()
-
-        defer {
-            lock.lock()
-            activeCaptureID = nil
-            isCancellationRequested = false
-            lock.unlock()
-            cameraEngine.restoreContinuousAutoExposure()
-        }
+        try acquireCaptureSlot(request.captureID)
+        defer { releaseCaptureSlot() }
 
         let isPortraitNightSight = (request.mode == .portrait && request.portrait.nightSightEnabled)
         let isNightSightFlow = (request.mode == .nightSight) || isPortraitNightSight
@@ -1002,5 +988,23 @@ public final class AGCaptureEngine: @unchecked Sendable {
         let cancelled = isCancellationRequested
         lock.unlock()
         if cancelled { throw AGCaptureError.cancelled }
+    }
+
+    private func acquireCaptureSlot(_ captureID: UUID) throws {
+        lock.lock()
+        defer { lock.unlock() }
+        guard activeCaptureID == nil else {
+            throw AGCaptureError.busy
+        }
+        activeCaptureID = captureID
+        isCancellationRequested = false
+    }
+
+    private func releaseCaptureSlot() {
+        lock.lock()
+        activeCaptureID = nil
+        isCancellationRequested = false
+        lock.unlock()
+        cameraEngine.restoreContinuousAutoExposure()
     }
 }
