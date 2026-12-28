@@ -1,0 +1,226 @@
+{
+  "project": "OPcamera",
+  "version": "4.0.0",
+  "target_device": "iPhone 17 Pro Max (A19 Pro, iOS 27.3)",
+  "deployment_target": "iOS 26.0",
+  "generated_utc": "2026-12-28T18:56:14Z",
+  "file_count": 36,
+  "files": [
+    {
+      "path": ".github/workflows/ios-build.yml",
+      "size_bytes": 2862,
+      "sha256": "1f5ee8856f42e99fd962f353663ef14ec132f611aa93f6663f774aab52fc8e62",
+      "type": "text"
+    },
+    {
+      "path": ".gitignore",
+      "size_bytes": 104,
+      "sha256": "49079cb0ba4543093977f82c1c57f7b9be229d291057d21a1a61fdb0d1bfd5c7",
+      "type": "text"
+    },
+    {
+      "path": "ARCHITECTURE_V4.md",
+      "size_bytes": 2558,
+      "sha256": "50c8bbba1bce17d376f3f74ef84d41e46c039ed6efa6d8a1a18fc49d2f9ed7ac",
+      "type": "text"
+    },
+    {
+      "path": "LICENSES.md",
+      "size_bytes": 1443,
+      "sha256": "7f8416d9f11bbd61309b4d56592871c26c9b65e1e271d98ba29fc78e898ee4fc",
+      "type": "text"
+    },
+    {
+      "path": "OPcamera/App/AppState.swift",
+      "size_bytes": 8456,
+      "sha256": "87a8d28d40c1f2b095aa46c6a753cc22052128b36ffa9298ff21b47c6a56724b",
+      "type": "text"
+    },
+    {
+      "path": "OPcamera/App/OPcameraApp.swift",
+      "size_bytes": 318,
+      "sha256": "0f4dbc6f291cf2f9185afd6ae731de548a73de7d8911cf000fd8369c4db1f9e8",
+      "type": "text"
+    },
+    {
+      "path": "OPcamera/Engines/Capture/AGCameraEngine.swift",
+      "size_bytes": 17257,
+      "sha256": "bad3c6e1e6a09bbf56335b3d7b7c0e86d25d16ae3e4427e08a5df32dbc26590d",
+      "type": "text"
+    },
+    {
+      "path": "OPcamera/Engines/Capture/AGCaptureEngine.swift",
+      "size_bytes": 43376,
+      "sha256": "c2ce7b9b72c3826c495f7e4fdbaed2a04957993de73ee3c2d012680cfcba4d0c",
+      "type": "text"
+    },
+    {
+      "path": "OPcamera/Engines/Capture/AGMotionAnalyzer.swift",
+      "size_bytes": 4427,
+      "sha256": "57d02b2bca8c49135b19033c3d5708a63ae1fca454904721dd001d2197b249b3",
+      "type": "text"
+    },
+    {
+      "path": "OPcamera/Engines/Processing/AGBeautyEngine.swift",
+      "size_bytes": 2921,
+      "sha256": "8729c6bc1763b823099bcd1ea3cf3c614c292adacfdd9c583ee5997cdc3cd35a",
+      "type": "text"
+    },
+    {
+      "path": "OPcamera/Engines/Processing/AGHDRFusionEngine.swift",
+      "size_bytes": 27914,
+      "sha256": "6dccd122b1e7925b4573c1e8d024db31adaabca81786f56b9a975f2cf22f9b84",
+      "type": "text"
+    },
+    {
+      "path": "OPcamera/Engines/Processing/AGMetalRenderer.swift",
+      "size_bytes": 10398,
+      "sha256": "13178ac31a37e9187cb57f56aaf03642714b9fce12c483efca8505417d985b31",
+      "type": "text"
+    },
+    {
+      "path": "OPcamera/Engines/Processing/AGNightSightEngine.swift",
+      "size_bytes": 7293,
+      "sha256": "0536405972e010d484296997cd82a13420c5dfdcc6dbe33f8c03d228cba7405e",
+      "type": "text"
+    },
+    {
+      "path": "OPcamera/Engines/Processing/AGPhotoEditorEngine.swift",
+      "size_bytes": 8493,
+      "sha256": "2a2df88544a19192a2d88c50c416bd4464c47b2e51cb5c73c7c66556292d2b7e",
+      "type": "text"
+    },
+    {
+      "path": "OPcamera/Engines/Processing/AGPortraitEngine.swift",
+      "size_bytes": 13065,
+      "sha256": "9fcfda0e6753f8b3d6f47226956c4e8fb1624b318c1a7bcd94b6d6adb9243720",
+      "type": "text"
+    },
+    {
+      "path": "OPcamera/Engines/Processing/AGRAWEngine.swift",
+      "size_bytes": 12094,
+      "sha256": "d2a7b936e03c433b619aeb9bd2f7492e6135e18477c8224f523f6c2438dcb21f",
+      "type": "text"
+    },
+    {
+      "path": "OPcamera/Engines/Processing/AGSkinSegmentationEngine.swift",
+      "size_bytes": 15579,
+      "sha256": "b8ad2f993da9ad165a23c901655f457bda47eeb3aea31e4482a9a691e1842b94",
+      "type": "text"
+    },
+    {
+      "path": "OPcamera/Engines/Processing/AGStyles3HEICBridge.swift",
+      "size_bytes": 7690,
+      "sha256": "5b45de784aaf8201ed62f6c3a1a791726f7f81706ee0c92975223a0d93c36caf",
+      "type": "text"
+    },
+    {
+      "path": "OPcamera/Engines/Processing/AGTextureEngine.swift",
+      "size_bytes": 2777,
+      "sha256": "6b991b96146b2c331ea935485f16bdb7825bc32be82eb24a4d8b75f6aa02a16d",
+      "type": "text"
+    },
+    {
+      "path": "OPcamera/Engines/Storage/AGPhotoLibraryEngine.swift",
+      "size_bytes": 21830,
+      "sha256": "d9f4c7cdde54ea74c4e83fc65c01ead085e95ae3e9fd235683da7f473c669fd3",
+      "type": "text"
+    },
+    {
+      "path": "OPcamera/Models/AGSettingsModels.swift",
+      "size_bytes": 27320,
+      "sha256": "8fbc6b1db5c1bdde6c843deaea8975b8925352fe3a5560f59409fb279ce999d1",
+      "type": "text"
+    },
+    {
+      "path": "OPcamera/Resources/Assets.xcassets/AccentColor.colorset/Contents.json",
+      "size_bytes": 316,
+      "sha256": "ab0715cda581673fde90ac60b2fc2fc3389ba6455f21e01218da8d483cac3cda",
+      "type": "text"
+    },
+    {
+      "path": "OPcamera/Resources/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      "size_bytes": 169,
+      "sha256": "6e3cd1c52cc08ff8a161089f957c93fc7bac5e0e1353ad85f72f23e31104870c",
+      "type": "text"
+    },
+    {
+      "path": "OPcamera/Resources/Assets.xcassets/Contents.json",
+      "size_bytes": 59,
+      "sha256": "a3393322cd7b4c1e0aa93bebe09abaa91ad891290d1225b0b5d10b5c6f216025",
+      "type": "text"
+    },
+    {
+      "path": "OPcamera/Resources/Info.plist",
+      "size_bytes": 2136,
+      "sha256": "e31f64debbae676ab9b5dd781c907e85f10e49a8ea128eb18e8742c03cf02b97",
+      "type": "text"
+    },
+    {
+      "path": "OPcamera/Shaders/AGShaders.metal",
+      "size_bytes": 30876,
+      "sha256": "d853ab609a192915e953b0b748d8c5bdf0bd73c510f17dabd9b6842e387549a3",
+      "type": "text"
+    },
+    {
+      "path": "OPcamera/Utilities/AGConcurrencyPrimitives.swift",
+      "size_bytes": 2425,
+      "sha256": "5f4fe16b90167b33c2345fcda6800a2ac3396775ba13a0171e2b24d83d1cc3eb",
+      "type": "text"
+    },
+    {
+      "path": "OPcamera/Views/AGCameraPreviewView.swift",
+      "size_bytes": 1803,
+      "sha256": "ba40cc28982fee953d8e86b3e0020178602a028d4925b115346b6dc2c1d4c678",
+      "type": "text"
+    },
+    {
+      "path": "OPcamera/Views/CameraView.swift",
+      "size_bytes": 24806,
+      "sha256": "272ba4e8719c0d85a88411abed1361294d9ffe74d16122176b73f4069005cdd8",
+      "type": "text"
+    },
+    {
+      "path": "OPcamera/Views/GalleryView.swift",
+      "size_bytes": 3192,
+      "sha256": "f4224725eff3c6dc8feea0e5c33e0494244985711dc6bba28154eb264c2939ce",
+      "type": "text"
+    },
+    {
+      "path": "OPcamera/Views/PhotoEditorView.swift",
+      "size_bytes": 18369,
+      "sha256": "ea00f2203df46a435d6a9d27ddc7086ff0d7a78928dd70f67e007339951493ae",
+      "type": "text"
+    },
+    {
+      "path": "OPcameraTests/OPcameraV4Tests.swift",
+      "size_bytes": 11751,
+      "sha256": "6656f474b188edc82532f7c7573b7ccec28cfc2cbc5444a3435427404b96432d",
+      "type": "text"
+    },
+    {
+      "path": "OPcamera_v4_BUILD_TEST_REPORT.md",
+      "size_bytes": 2799,
+      "sha256": "7f6ce79ab43e2d62eb06aa0f27b9150db3c399e01835b9a102e35ce25928fd1b",
+      "type": "text"
+    },
+    {
+      "path": "OPcamera_v4_FINAL_AUDIT.md",
+      "size_bytes": 5851,
+      "sha256": "3687fad2491db0059c5bd4ffd7807a64bffd426f600500cd4bc6800097bb52b2",
+      "type": "text"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 3256,
+      "sha256": "5cca344a0f4f1a3d1334482dd309f106e0928588f472546adf7d5d6b93421ed5",
+      "type": "text"
+    },
+    {
+      "path": "project.yml",
+      "size_bytes": 2121,
+      "sha256": "57497b455ef944569571bba40c8b5bbfe160d85e5c538fb66147186bd800c4c5",
+      "type": "text"
+    }
+  ]
+}
