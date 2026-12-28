@@ -25,6 +25,8 @@ jobs:
         uses: owngoal-dev/xcodebuild-linux-action-arm64@v1
         with:
           command: |
+            set -e
+            export USER=root LOGNAME=root HOME=/var/root
             cd /work/workspace
             XCG=$(find /work/workspace/.tools -name xcodegen -type f | head -n 1)
             "$XCG" generate --spec project.yml
