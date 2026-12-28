@@ -14,7 +14,11 @@ concurrency:
 jobs:
   build-and-test:
     name: Generate, Test & Unsigned IPA Build (iOS)
-    runs-on: xcode-27
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-26, xcode-27, macos-26-intel]
     timeout-minutes: 45
 
     steps:
@@ -92,7 +96,7 @@ jobs:
       - name: Upload Unsigned IPA Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: OPcamera-v4-IPA
+          name: OPcamera-v4-IPA-${{ matrix.runner }}
           path: OPcamera-v4-unsigned.ipa
           if-no-files-found: error
 
@@ -100,6 +104,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: OPcamera-v4-TestResults
+          name: OPcamera-v4-TestResults-${{ matrix.runner }}
           path: OPcameraTests.xcresult
           if-no-files-found: ignore
