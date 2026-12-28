@@ -1,6 +1,6 @@
 name: OPcamera
 options:
-  bundleIdPrefix: com.opcamera
+  bundleIdPrefix: com.mindgrind
   deploymentTarget:
     iOS: "26.0"
   xcodeVersion: "26.0"
@@ -29,7 +29,7 @@ targets:
           - "**/*.md"
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.opcamera.app
+        PRODUCT_BUNDLE_IDENTIFIER: com.mindgrind.opcamera
         INFOPLIST_FILE: OPcamera/Resources/Info.plist
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
@@ -62,7 +62,7 @@ targets:
       - target: OPcamera
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.opcamera.tests
+        PRODUCT_BUNDLE_IDENTIFIER: com.mindgrind.opcamera.tests
         SWIFT_STRICT_CONCURRENCY: complete
         GENERATE_INFOPLIST_FILE: YES
 
